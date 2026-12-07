@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapSheet — Export Any Webpage Table or ARIA Grid to Clean Excel (.xlsx) &amp; CSV</title>
+  <meta name="description" content="Free, zero-permission Chrome extension (~30 KB) that exports any HTML table or React ARIA grid to formula-ready multi-sheet Excel (.xlsx), UTF-8 CSV, Google Sheets TSV, or Markdown — 100% locally in Chrome." />
+  <link rel="canonical" href="https://snapsheet.liujiayi.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://snapsheet.liujiayi.org/" />
+  <meta property="og:title" content="SnapSheet — Export Any Webpage Table or ARIA Grid to Clean Excel (.xlsx)" />
+  <meta property="og:description" content="Zero host permissions, ~30 KB pure-JS Chrome extension to export HTML tables &amp; modern React ARIA grids to styled multi-sheet Excel (.xlsx), CSV, Google Sheets, and Markdown." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SnapSheet — Webpage Table to Clean Excel (.xlsx) Chrome Extension" />
+  <meta name="twitter:description" content="100% free &amp; local Chrome extension (~30 KB) with zero host permissions. Converts HTML tables and React ARIA grids into formula-ready Excel." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SnapSheet - Webpage Table to Excel (.xlsx) & CSV",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Chrome",
+    "url": "https://snapsheet.liujiayi.org/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ibaaechofnkedpeknijmegbhkcmcfafn",
+    "description": "Free zero-permission Chrome extension that exports HTML tables and modern ARIA data grids into formula-ready multi-sheet Excel (.xlsx), CSV, TSV, and Markdown.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root { --ink: #0f172a; --blue: #2563eb; --teal: #0d9488; --slate: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f3d4c 100%); color: #fff; padding: 20px 24px 72px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 52px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .badge { background: rgba(20,184,166,0.2); border: 1px solid rgba(45,212,191,0.45); color: #5eead4; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: #fff; }
+    .hero h1 { font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; max-width: 740px; margin: 16px 0 18px; }
+    .hero h1 span { color: #2dd4bf; }
+    .hero p { font-size: 18px; color: #cbd5e1; max-width: 650px; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 9px; font-weight: 700; font-size: 15px; text-decoration: none; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+    section { padding: 54px 24px; }
+    h2 { font-size: 27px; font-weight: 800; margin-bottom: 10px; }
+    .sub { color: var(--slate); margin-bottom: 30px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { border: 1px solid var(--border); border-radius: 14px; padding: 24px; background: #fff; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--slate); }
+    .alt-bg { background: #f8fafc; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .promo { border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 14px; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .promo h3 { font-size: 19px; color: #065f46; margin-bottom: 6px; }
+    .promo p { font-size: 14.5px; color: #166534; max-width: 600px; }
+    footer { background: #0f172a; color: #94a3b8; padding: 30px 24px; font-size: 13.5px; }
+    footer a { color: #cbd5e1; text-decoration: none; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">SnapSheet <span class="badge">100% Free · ~30 KB</span></div>
+        <div>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="https://secsheet.liujiayi.org/">SecSheet (SEC 10-K)</a>
+          <a href="https://liujiayi7-vic.github.io/snapsheet-privacy/">Privacy Policy</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <span class="badge">Zero Host Permissions · Offline OpenXML .xlsx Engine</span>
+        <h1>Export Any Webpage Table or ARIA Grid to <span>Clean Excel</span> in 1 Click</h1>
+        <p>Grab HTML tables and modern React/ARIA data grids from financial sites, dashboards, or Wikipedia into formula-ready multi-sheet Excel (.xlsx), UTF-8 CSV, Google Sheets TSV, or Markdown — completely offline inside Chrome.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ibaaechofnkedpeknijmegbhkcmcfafn">Add to Chrome — Free</a>
+          <a class="btn btn-outline" href="#features">See How It Works</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2>Built to Fix Broken Copy-Paste Everywhere</h2>
+      <p class="sub">No split "$" or "%" columns, no text-formatted negatives breaking =SUM(), and no scary "read all websites" permissions.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>HTML Tables + React ARIA Grids</h3>
+          <p>Detects both classic <code>&lt;table&gt;</code> elements (preserving <code>colspan</code> / <code>rowspan</code>) and modern React/Vue ARIA data grids (<code>role="table"</code>, <code>role="grid"</code>, <code>role="treegrid"</code>).</p>
+        </div>
+        <div class="card">
+          <h3>Smart Numbers Cleaner</h3>
+          <p>Merges fragmented currency and percent cells, converts accounting negatives like <code>($1,234)</code> into real numeric <code>-1234</code>, and keeps years (<code>2026</code>) and ZIP codes untouched.</p>
+        </div>
+        <div class="card">
+          <h3>4 Instant Export Formats</h3>
+          <p>Download styled multi-sheet <code>.xlsx</code> workbooks (with frozen headers, auto-widths, and an Index tab), UTF-8 CSV, 1-click Google Sheets TSV copy, or clean Markdown tables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="alt-bg">
+    <div class="container">
+      <h2>Privacy-First by Architecture</h2>
+      <p class="sub">SnapSheet uses only <code>activeTab</code> and <code>scripting</code> — zero <code>&lt;all_urls&gt;</code> host permissions, zero external libraries, zero tracking, zero login.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hover to Highlight &amp; Locate</h3>
+          <p>Hover any detected table in the popup to outline and scroll directly to it on the page so you always export the exact dataset you want.</p>
+        </div>
+        <div class="card">
+          <h3>~30 KB Pure-JS .xlsx Writer</h3>
+          <p>Generates real OpenXML Excel workbooks locally in milliseconds with zero cloud uploads and zero external CDN calls.</p>
+        </div>
+        <div class="card">
+          <h3>100% Free Forever</h3>
+          <p>No account walls, no paywalls, and no data collection. Read our concise <a href="https://liujiayi7-vic.github.io/snapsheet-privacy/">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="promo">
+        <div>
+          <h3>Analyzing SEC EDGAR 10-K / 10-Q Filings?</h3>
+          <p>Check out our specialized companion extension <strong>SecSheet</strong> — reads SEC's official <code>FilingSummary.xml</code>, runs automatic <code>Total</code>-row math reconciliation, and computes instant financial ratios.</p>
+        </div>
+        <a class="btn btn-primary" style="background:#059669;" href="https://secsheet.liujiayi.org/">Explore SecSheet &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;"><strong>SecSheet Labs</strong> — Lightweight Spreadsheet Extensions for Chrome</div>
+      <div>
+        <a href="https://chromewebstore.google.com/detail/ibaaechofnkedpeknijmegbhkcmcfafn">SnapSheet on Chrome Web Store</a>
+        <a href="https://secsheet.liujiayi.org/">SecSheet (SEC EDGAR to Excel)</a>
+        <a href="https://liujiayi7-vic.github.io/snapsheet-privacy/">Privacy Policy</a>
+        <span>Contact: liujiayi347846742@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+  </html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://snapsheet.liujiayi.org/sitemap.xml

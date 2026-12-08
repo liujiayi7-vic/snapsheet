@@ -4,6 +4,7 @@
 
 - **Official Website:** [https://snapsheet.liujiayi.org/](https://snapsheet.liujiayi.org/)
 - **Chrome Web Store:** [Install SnapSheet Free on Chrome](https://chromewebstore.google.com/detail/ibaaechofnkedpeknijmegbhkcmcfafn)
+- **Microsoft Edge Add-ons:** [Install SnapSheet Free on Edge](https://microsoftedge.microsoft.com/addons/detail/okkajinpopdcnkaiffkkoghelbdnmmeo)
 - **Privacy Policy:** [https://liujiayi7-vic.github.io/snapsheet-privacy/](https://liujiayi7-vic.github.io/snapsheet-privacy/)
 
 ---
